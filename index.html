@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불가리아 요거트 · Кисело мляко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@1,400;1,700&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF7EE;--wall:#FFFDF8;--red:#A62B25;--timber:#4B3626;--green:#3F6A4B;--ochre:#C99A3C;--stone:#D9CCB2;--ink:#2E261F;
+--serif:'Noto Serif KR',Georgia,serif;--sans:'Noto Sans KR',system-ui,sans-serif;--cyr:'Philosopher',Georgia,serif;
+--emb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Crect width='48' height='28' fill='%23FFFDF8'/%3E%3Cpath d='M0 2h48M0 26h48' stroke='%232E261F' stroke-width='3'/%3E%3Cpath d='M24 4l10 10-10 10-10-10z' fill='%23A62B25'/%3E%3Cpath d='M24 8l6 6-6 6-6-6z' fill='%23FFFDF8'/%3E%3Cpath d='M24 11l3 3-3 3-3-3z' fill='%23C99A3C'/%3E%3Cpath d='M0 14l4-5 4 5-4 5zM48 14l-4-5-4 5 4 5z' fill='%232E261F'/%3E%3C/svg%3E");
+--zig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 12L12 0l12 12z' fill='%23A62B25'/%3E%3Cpath d='M6 12l6-6 6 6z' fill='%23C99A3C'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.8 var(--sans);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+main,header,footer{max-width:980px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);color:var(--timber);line-height:1.3}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:800;text-align:center;margin-bottom:.6rem}
+h2::before,h2::after{content:"";display:inline-block;width:12px;height:12px;background:var(--red);border:2px solid var(--timber);transform:rotate(45deg);margin:0 16px;vertical-align:middle}
+h3{font-size:1.1rem;font-weight:600;margin-bottom:.4rem}
+p{max-width:62ch}
+.lead{margin:0 auto;text-align:center}
+section{padding:64px 0 8px}
+.band{height:28px;background:var(--emb) repeat-x;background-size:auto 28px}
+.zig{height:12px;background:var(--zig) repeat-x;margin:56px 0 0}
+.note{font-size:.84rem;color:#6B5A48;margin-top:14px}
+code{background:#F1E9D8;padding:1px 5px;font-size:.88em}
+.frame{background:var(--wall);border:3px solid var(--timber);box-shadow:inset 0 0 0 5px var(--wall),inset 0 0 0 7px var(--ochre),7px 7px 0 var(--stone)}
+
+#bgm{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:20;display:flex;align-items:center;gap:8px;background:var(--wall);color:var(--timber);border:3px solid var(--timber);border-radius:999px;padding:8px 16px;font:500 .9rem var(--sans);cursor:pointer;box-shadow:0 0 0 3px var(--ochre),4px 4px 0 3px var(--stone)}
+#bgm[aria-pressed="true"]{background:var(--red);color:var(--wall)}
+#bgm svg{width:18px;height:18px}
+
+header{text-align:center;padding-top:0}
+header h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800;letter-spacing:.02em;margin-top:84px}
+.bg{font:italic 700 clamp(1.5rem,4.8vw,2.3rem)/1.3 var(--cyr);color:var(--red);margin-top:.2rem}
+.sub{margin:1rem auto 0;color:#6B5A48}
+.hero{height:clamp(220px,46vw,420px);margin-top:32px;padding:14px}
+
+.ph{position:relative;margin:0;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .cap{position:absolute;left:14px;right:14px;bottom:14px;padding:5px 10px;background:rgba(251,247,238,.92);font-size:.74rem;line-height:1.4;color:#5a4a3a}
+.ph .cap a{color:var(--red)}
+
+.car{margin-top:28px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1.15fr;gap:26px;padding:26px}
+.slide.noimg{grid-template-columns:1fr}
+.slide .ph{min-height:300px;border:2px solid var(--timber)}
+.slide h3{font-size:1.4rem;font-weight:800;color:var(--red)}
+.slide p+p,.slide ul{margin-top:.7rem}
+.slide ul{padding-left:1.1rem;max-width:62ch}
+.slide li{margin:.3rem 0}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.ctrl button{width:44px;height:44px;border:3px solid var(--timber);background:var(--wall);color:var(--red);font:800 1.3rem var(--serif);cursor:pointer;box-shadow:3px 3px 0 var(--ochre)}
+.dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border:2px solid var(--timber);transform:rotate(45deg)}.dots i.on{background:var(--red)}
+.tl{list-style:none;padding:0!important;border-left:4px double var(--green)}
+.tl li{position:relative;padding:0 0 10px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:10px;width:12px;height:12px;background:var(--red);transform:rotate(45deg)}
+.tl b{color:var(--red);font-family:var(--serif);margin-right:.4em}
+
+.scroll{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem;line-height:1.55}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--stone)}
+thead th{background:var(--timber);color:var(--wall);font-family:var(--serif);font-weight:600}
+thead th.me{background:var(--red)}
+tbody th{font-family:var(--serif);color:var(--timber);white-space:nowrap;background:#F6EEDC}
+td.me{background:#FBEDE6}
+
+.game{position:relative;overflow:hidden;border:4px solid var(--timber);box-shadow:0 0 0 3px var(--ochre),0 18px 34px rgba(46,38,31,.28);margin-top:26px;padding:18px;min-height:640px;background:#E8D8BA;perspective:1100px}
+.scene-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.06) contrast(1.02);pointer-events:none}
+.scene-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,26,18,.28) 0%,rgba(36,26,18,.12) 48%,rgba(36,26,18,.34) 100%);pointer-events:none}
+.game>*:not(.scene-bg):not(.scene-tint){position:relative;z-index:2}
+
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:600 1rem var(--serif);color:var(--wall);margin-top:12px}
+.hud span{background:rgba(58,40,26,.92);padding:5px 15px;border-radius:999px;border:2px solid var(--ochre);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.bar{height:10px;background:rgba(58,40,26,.45);margin:10px 0 14px;border-radius:6px;overflow:hidden;border:1px solid rgba(255,253,248,.45)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ochre),#E8BE62);transform-origin:left}
+
+.stage{min-height:285px;display:grid;gap:14px;justify-items:center;align-content:center;text-align:center;padding:18px;background:rgba(255,253,248,.94);border:3px solid var(--timber);border-radius:14px;box-shadow:inset 0 0 0 4px var(--wall),inset 0 0 0 6px var(--ochre),0 14px 28px rgba(35,24,15,.3);max-width:560px;margin:0 auto;touch-action:manipulation;transform-style:preserve-3d}
+.ask{font:600 1.12rem var(--serif);color:var(--timber)}.ask small{font:400 .85rem var(--sans);color:#6B5A48}
+
+.pourbox{position:relative;width:250px;height:185px;transform-style:preserve-3d;perspective:800px}
+.pot-3d{position:absolute;left:74px;bottom:4px;width:118px;height:96px;border-radius:10px 10px 44px 44px;background:linear-gradient(90deg,#9E5233 0%,#C86E46 28%,#DF885D 55%,#B85D39 82%,#7D3D24 100%);border:3px solid var(--timber);box-shadow:inset -8px -10px 16px rgba(58,28,14,.45),inset 8px 6px 12px rgba(255,235,205,.35),0 12px 18px rgba(40,26,15,.3);overflow:hidden;transform:rotateX(8deg)}
+.pot-3d::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(233,196,106,.35) 18px 21px);pointer-events:none}
+.pot-3d i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#FFFFFF 0%,#F3E9D2 100%);border-top:3px solid #E2D3B2;height:0;box-shadow:inset 0 5px 10px rgba(180,155,115,.35)}
+.pot-3d u{position:absolute;left:0;right:0;bottom:86%;border-top:2px dashed var(--red)}
+
+.jug-3d{position:absolute;left:14px;top:6px;width:74px;height:86px;border-radius:10px 10px 24px 24px;background:linear-gradient(105deg,#A95B3A 0%,#D47B52 34%,#E79972 58%,#B8633F 85%,#7F3F24 100%);border:3px solid var(--timber);box-shadow:inset -6px -8px 14px rgba(52,25,12,.45),inset 6px 6px 12px rgba(255,240,215,.4),0 10px 16px rgba(38,24,14,.28);transform-origin:78% 72%;transition:transform .35s cubic-bezier(.22,.8,.36,1)}
+.jug-3d::before{content:"";position:absolute;left:-18px;top:16px;width:18px;height:40px;border:3px solid var(--timber);border-right:0;border-radius:14px 0 0 14px;box-shadow:inset 3px 3px 6px rgba(255,235,205,.3)}
+.jug-3d::after{content:"MILK";position:absolute;inset:32px 0 0;font:700 .72rem var(--cyr);letter-spacing:.08em;color:#FFFDF8;text-shadow:0 1px 2px rgba(46,38,31,.7)}
+.jug-3d.pour{transform:translate(38px,10px) rotate(48deg) rotateY(-12deg)}
+
+.stream-3d{position:absolute;left:124px;top:70px;width:9px;height:0;border-radius:999px;background:linear-gradient(90deg,#D9CEB8,#FFFFFF 45%,#E8DEC8);box-shadow:0 0 8px rgba(255,255,255,.8);transition:height .18s ease-out}
+.stream-3d.on{height:66px}
+
+.pot-3d.cracked{animation:shakeCrack .45s ease-in-out}
+.crack-overlay{position:absolute;left:74px;bottom:4px;width:118px;height:96px;pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .2s,transform .25s}
+.crack-overlay.show{opacity:1;transform:scale(1.05)}
+.crack-overlay svg{width:100%;height:100%}
+@keyframes shakeCrack{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-7px) rotate(-4deg)}50%{transform:translateX(7px) rotate(4deg)}75%{transform:translateX(-4px) rotate(-2deg)}}
+
+.spoon-3d{position:absolute;left:94px;top:16px;width:82px;height:11px;border-radius:6px;background:linear-gradient(180deg,#A67B52,#6F4B2B);border:2px solid var(--timber);box-shadow:0 4px 8px rgba(0,0,0,.22);transform-origin:10% 50%;transform:rotate(-8deg)}
+.spoon-3d::after{content:"";position:absolute;right:-12px;top:-9px;width:30px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B88A5E,#6B4728);border:2px solid var(--timber)}
+.grain-3d{position:absolute;top:40px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFF3C4,var(--ochre));box-shadow:0 2px 3px rgba(0,0,0,.25);opacity:0}
+.go .spoon-3d{animation:shakeSpoon .9s ease-in-out}
+.go .grain-3d{animation:fallGrain .82s ease-in forwards}
+@keyframes shakeSpoon{0%,100%{transform:rotate(-8deg)}25%,75%{transform:rotate(24deg)}50%{transform:rotate(-2deg)}}
+@keyframes fallGrain{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(74px) scale(.75)}}
+
+.lid-3d{position:absolute;left:68px;bottom:92px;width:130px;height:20px;border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,#B48456,#7A5432);border:3px solid var(--timber);box-shadow:0 6px 12px rgba(0,0,0,.28);opacity:0}
+.lid-3d.on{animation:drop3d .48s cubic-bezier(.22,.85,.36,1) forwards}
+.film-3d{position:absolute;left:72px;bottom:78px;width:122px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(185,216,228,.55));border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 10px rgba(80,115,130,.25);opacity:0}
+.film-3d.on{animation:drop3d .48s cubic-bezier(.22,.85,.36,1) forwards}
+@keyframes drop3d{from{opacity:0;transform:translateY(-64px) scale(1.06)}to{opacity:1;transform:translateY(0) scale(1)}}
+.carry-3d{animation:carry3d .68s ease-in forwards}
+@keyframes carry3d{to{transform:translate(84px,160px) scale(.38) rotateZ(8deg);opacity:0}}
+
+.meter-3d{position:relative;width:min(390px,100%);height:30px;border-radius:999px;border:3px solid var(--timber);background:linear-gradient(90deg,#8CB0BF 0%,#EFE2C2 55%,#D16A4E 100%);box-shadow:inset 0 4px 7px rgba(0,0,0,.25),0 5px 10px rgba(0,0,0,.15);touch-action:manipulation;overflow:hidden}
+.zone-3d{position:absolute;left:45%;width:22%;top:0;bottom:0;background:rgba(63,106,75,.58);border-left:2px dashed #FFFDF8;border-right:2px dashed #FFFDF8}
+.needle-3d{position:absolute;top:-2px;bottom:-2px;width:8px;border-radius:4px;background:linear-gradient(180deg,#5C432F,#261B12);box-shadow:0 0 6px rgba(0,0,0,.45);left:0}
+.temp{font:600 .95rem var(--sans);color:#6B5A48;min-height:1.5em}
+
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+button.act{font:600 1.05rem var(--serif);background:linear-gradient(180deg,#BD3832,var(--red));color:var(--wall);border:3px solid var(--timber);border-radius:10px;padding:11px 26px;cursor:pointer;box-shadow:0 6px 0 var(--timber),0 10px 18px rgba(46,38,31,.25);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .1s ease,box-shadow .1s ease}
+button.act.alt{background:linear-gradient(180deg,#4E7E5B,var(--green))}
+button.act:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--timber),0 12px 20px rgba(46,38,31,.28)}
+button.act:active,button.act.hold{transform:translateY(4px);box-shadow:0 2px 0 var(--timber),0 4px 8px rgba(46,38,31,.2)}
+
+.shelf{margin:16px auto 0;max-width:560px;background:linear-gradient(180deg,#8C623E,#6E4B2E);border:3px solid var(--timber);border-radius:12px;padding:10px 14px 14px;box-shadow:0 10px 0 #4C331E,0 16px 24px rgba(0,0,0,.28)}
+.shelf p{font:600 .88rem var(--serif);color:#F6EBD2;margin-bottom:8px}
+.slots{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.slots span{aspect-ratio:1/1.15;border:2px dashed rgba(246,235,210,.55);border-radius:6px 6px 12px 12px;background:rgba(40,25,14,.22)}
+.slots span.on{border:2px solid var(--timber);background:linear-gradient(180deg,var(--red) 0 24%,#FFFDF8 24%);box-shadow:0 3px 6px rgba(0,0,0,.25);animation:pop3d .32s ease-out}
+@keyframes pop3d{from{transform:translateY(-26px) scale(1.22);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+
+.cheer-banner{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.82);z-index:40;pointer-events:none;opacity:0;background:linear-gradient(180deg,#FFFDF8,#F7EFE0);border:3px solid var(--timber);border-radius:16px;padding:14px 26px;text-align:center;box-shadow:0 0 0 3px var(--ochre),0 16px 32px rgba(34,23,14,.35);transition:opacity .25s ease,transform .3s cubic-bezier(.22,.85,.36,1)}
+.cheer-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cheer-banner strong{display:block;font:italic 700 1.75rem/1.2 var(--cyr);color:var(--red)}
+.cheer-banner span{display:block;margin-top:4px;font:600 .95rem var(--sans);color:var(--timber)}
+
+.over{position:absolute!important;inset:0;background:rgba(251,247,238,.96);display:grid;place-content:center;gap:12px;text-align:center;padding:20px;z-index:3}
+.over[hidden]{display:none}
+.over big{font:800 4rem/1 var(--serif);color:var(--red)}
+
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px}
+.chart{padding:22px}
+.chart svg{width:100%;height:auto;display:block}
+.hb{display:grid;grid-template-columns:100px 1fr 36px;gap:10px;align-items:center;font-size:.88rem;margin:10px 0}
+.hb div{height:16px;background:var(--stone)}.hb div i{display:block;height:100%;background:var(--green)}
+footer{padding:48px 24px 40px;font-size:.85rem;color:#6B5A48;text-align:center}
+footer .band{margin-bottom:24px;max-width:980px;margin-inline:auto}
+@media (max-width:760px){.slide,.charts{grid-template-columns:1fr}.slide .ph{min-height:230px}.slots{grid-template-columns:repeat(6,1fr)}section{padding-top:52px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<button id="bgm" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><g id="waves"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></g><path id="mute" d="m17 9 5 6m0-6-5 6" style="display:none"/></svg>
+  <span id="bgmText">BGM 꺼짐</span>
+</button>
+<audio id="audio" src="assets/Measured_Folk_Pulse.mp3" loop preload="auto"></audio>
+
+<div class="cheer-banner" id="cheer" role="status" aria-live="polite">
+  <strong id="cheerBg"></strong>
+  <span id="cheerKo"></span>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<header>
+  <h1>불가리아 요거트:</h1>
+  <p class="bg" lang="bg">Кисело мляко</p>
+  <p class="sub">벨리코 터르노보의 언덕 마을에서 이어져 온 발효의 맛</p>
+  <figure class="ph hero frame" data-img="hero"></figure>
+</header>
+
+<main>
+<div class="zig" aria-hidden="true"></div>
+<section id="about">
+  <h2>불가리아 요거트와 유산균</h2>
+  <p class="lead">옆으로 넘기며 읽어 보세요. 화살표 버튼, 화면 스와이프, 키보드 좌우 방향키를 쓸 수 있어요.</p>
+  <div class="car">
+    <div class="track frame" id="track" tabindex="0" aria-label="소개 슬라이드">
+      <article class="slide">
+        <figure class="ph" data-img="yogurt"></figure>
+        <div>
+          <h3>키셀로 믈랴코란?</h3>
+          <p>불가리아어로 <b lang="bg">кисело мляко</b>, 직역하면 “신 우유”입니다. 소·양·염소·물소젖을 끓였다가 식힌 뒤 종균을 넣고 따뜻하게 발효시켜 만듭니다.</p>
+          <ul>
+            <li>맛: 뚜렷하게 새콤하고, 기본은 설탕이나 향료를 넣지 않은 무가당입니다.</li>
+            <li>질감: 되직하게 거르지 않아 부드럽게 퍼지는 편입니다.</li>
+            <li>그릇: 사진 속 알록달록한 트로얀 도자기처럼 전통 토기에 담아 먹기도 합니다.</li>
+            <li>인증: 2023년 유럽연합이 “Българско кисело мляко”를 원산지 명칭 보호(PDO) 목록에 올렸습니다.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="slide">
+        <figure class="ph" data-img="lab"></figure>
+        <div>
+          <h3>유산균: 두 균의 공생</h3>
+          <p>키셀로 믈랴코는 두 종류의 균이 함께 일해서 만들어집니다.</p>
+          <ul>
+            <li><b>락토바실러스 델브루엑키 아종 불가리쿠스</b>: 막대 모양 균. 젖당을 젖산으로 바꿔 신맛을 내고, 요거트 향의 핵심 성분인 아세트알데히드를 만듭니다.</li>
+            <li><b>스트렙토코쿠스 써모필루스</b>: 둥근 균. 부드러운 풍미와 질감을 더하고, 두 균이 서로의 성장을 돕습니다.</li>
+            <li>보통 40~45°C에서 4~8시간 두면 우유가 굳으면서 요거트가 됩니다.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="slide">
+        <figure class="ph" data-img="eat"></figure>
+        <div>
+          <h3>맛과 먹는 법</h3>
+          <p>불가리아 사람들은 요거트를 간식이 아니라 식사의 일부로 먹습니다. 사진은 요거트에 오이, 딜, 마늘을 넣은 차가운 수프 <b>타라토르</b>예요.</p>
+          <ul>
+            <li><b>바니차</b>: 필로 반죽 페이스트리를 요거트와 곁들이는 대표적인 아침 메뉴.</li>
+            <li><b>포파라</b>: 빵이나 러스크에 차, 우유 또는 신 우유를 부어 먹는 전통 아침 식사.</li>
+            <li>걸러서 되직하게 만든 것은 “체데노 키셀로 믈랴코”라고 부르며 샐러드와 드레싱에 씁니다.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="slide noimg">
+        <div>
+          <h3>알려진 효능과 주의점</h3>
+          <ul>
+            <li>살아 있는 유산균이 들어 있는 요거트는 젖당을 소화하기 어려운 사람이 우유보다 편하게 먹는 데 도움이 되는 것으로 알려져 있습니다.</li>
+            <li>우유에서 오는 단백질과 칼슘을 함께 섭취할 수 있습니다.</li>
+            <li>장내 환경에 좋은 영향을 줄 가능성이 연구되고 있지만, 효과는 균주와 개인에 따라 다릅니다.</li>
+          </ul>
+          <p class="note">요거트가 질병을 치료하지는 않습니다. 장수설은 아직 입증되지 않았고, 가당 제품은 당류를 확인하세요. 건강 문제가 있다면 의사와 상담하세요.</p>
+        </div>
+      </article>
+      <article class="slide">
+        <figure class="ph" data-img="history"></figure>
+        <div>
+          <h3>짧은 역사와 전통</h3>
+          <ul class="tl">
+            <li><b>고대</b>트라키아 지역에서 우유를 발효해 먹던 전통이 전해집니다.</li>
+            <li><b>1905년</b>제네바에서 의학을 공부하던 스타멘 그리고로프가 요거트 속 구균과 간균을 처음 보고했습니다. 그의 이름을 따 간균이 불가리쿠스균이 됐습니다.</li>
+            <li><b>1908년</b>파스퇴르 연구소의 메치니코프가 발효유와 장수의 관계를 주장해 유럽에 퍼졌습니다.</li>
+            <li><b>오늘</b>사진처럼 전통 복장을 입고 유제품을 만드는 모습이 불가리아의 마을 행사에서 이어지고, 2023년에는 EU PDO 목록에 올랐습니다.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="ctrl"><button id="prev" type="button" aria-label="이전 슬라이드">‹</button><div class="dots" id="dots"></div><button id="next" type="button" aria-label="다음 슬라이드">›</button></div>
+  </div>
+</section>
+
+<div class="zig" aria-hidden="true"></div>
+<section id="compare">
+  <h2>다른 나라 요거트와 비교하기</h2>
+  <p class="lead">같은 “요거트”라도 걸러 내는지, 어떤 균을 쓰는지, 어떻게 먹는지에 따라 꽤 다릅니다. 일반적인 경향을 정리했어요.</p>
+  <div class="scroll frame"><table>
+    <thead><tr><th></th><th class="me">불가리아<br>키셀로 믈랴코</th><th>그리스 요거트</th><th>아이슬란드 스키르</th><th>인도 다히</th><th>한국 시판 요거트</th></tr></thead>
+    <tbody>
+      <tr><th>질감</th><td class="me">부드럽고 흐르는 듯한 질감</td><td>유청을 걸러 매우 되직함</td><td>아주 되직하고 단단함</td><td>가정마다 다양, 비교적 묽은 편</td><td>호상(떠먹는 것)과 액상(마시는 것)</td></tr>
+      <tr><th>맛</th><td class="me">뚜렷한 산미, 무가당</td><td>진하고 크리미, 산미는 순한 편</td><td>은은한 산미</td><td>산미가 있고 담백</td><td>달콤하거나 과일 향이 많음</td></tr>
+      <tr><th>만드는 특징</th><td class="me">끓여 식힌 우유에 불가리쿠스균·써모필루스균, 40~45°C 발효</td><td>요거트를 만든 뒤 걸러냄</td><td>걸러서 만드는 전통 유제품(저지방·고단백 경향)</td><td>전날 남은 다히를 종균으로 이어서 만드는 집이 많음</td><td>공장에서 표준화된 균주로 대량 생산</td></tr>
+      <tr><th>먹는 법</th><td class="me">그대로, 타라토르, 바니차와 함께</td><td>소스, 디저트, 요리 재료</td><td>아침 식사, 과일·견과와 함께</td><td>라씨, 라이타, 카레 곁들임</td><td>간식, 아침 대용, 토핑 곁들임</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="zig" aria-hidden="true"></div>
+<section id="game">
+  <h2>도마슈노 키셀로 믈랴코 가게</h2>
+  <p class="bg lead" lang="bg" style="font-size:1.25rem;text-align:center">Домашно кисело мляко</p>
+  <p class="lead" style="margin-top:.6rem">당신은 터르노보 골목의 작은 가게 주인입니다. 60초 안에 최대한 많이 만들어 숙성 선반에 올려 보세요.</p>
+  <div class="game" id="game-box">
+    <img class="scene-bg" src="assets/images/ghibli-shop.png" alt="지브리 느낌의 아늑한 가게 배경 일러스트">
+    <div class="scene-tint" aria-hidden="true"></div>
+    <div class="hud"><span>남은 시간 <b id="time">60</b>초</span><span>숙성 선반 <b id="score">0</b>단지</span></div>
+    <div class="bar"><i id="tbar"></i></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="shelf"><p>숙성 선반 (40°C 따뜻한 곳)</p><div class="slots" id="slots"></div></div>
+    <div class="over" id="start">
+      <h3 style="font-size:1.3rem">준비되셨나요?</h3>
+      <p style="margin:0 auto">우유 붓기 → 온도 맞추기(실패 시 우유단지 파손!) → 유산균 뿌리기 → 뚜껑·랩 덮기 → 선반에 올리기</p>
+      <div><button class="act" id="go" type="button">영업 시작</button></div>
+    </div>
+    <div class="over" id="end" hidden>
+      <p style="margin:0 auto">오늘 영업 끝! 숙성 선반에 올린 키셀로 믈랴코</p>
+      <big><span id="final">0</span>단지</big>
+      <p id="rank" style="margin:0 auto"></p>
+      <div><button class="act" id="again" type="button">다시 영업하기</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="zig" aria-hidden="true"></div>
+<section id="market">
+  <h2>요거트 시장과 앞으로</h2>
+  <p class="lead">시중에는 떠먹는 플레인부터 그릭, 마시는 요거트까지 다양한 제품이 있고, 장 건강과 단백질에 대한 관심이 시장을 키우고 있습니다.</p>
+  <div class="charts">
+    <div class="chart frame"><h3>시장 규모 전망 (지수)</h3><svg id="c1" viewBox="0 0 400 240" role="img" aria-label="요거트 시장 규모 지수 막대그래프"></svg></div>
+    <div class="chart frame"><h3>시중 제품 유형 구성 (%)</h3><div id="c2"></div></div>
+  </div>
+  <p class="note">※ 그래프 수치는 화면 구성을 위한 <b>예시 데이터</b>입니다. 공개 전에 출처가 있는 실제 통계로 바꿔 주세요. <code>script</code> 맨 위 <code>MARKET</code>, <code>TYPES</code>만 고치면 됩니다.</p>
+</section>
+</main>
+<footer><div class="band" aria-hidden="true"></div><span lang="bg">Кисело мляко</span> · 불가리아 요거트 소개 페이지</footer>
+
+<script>
+const WC='https://commons.wikimedia.org/wiki/Special:FilePath/';
+const IMAGES={
+  hero:{src:WC+'Veliko_Tarnovo_Cathedral_4.jpg?width=1400',alt:'벨리코 터르노보의 대성당',credit:'Wikimedia Commons “Veliko Tarnovo Cathedral 4.jpg”',link:'https://commons.wikimedia.org/wiki/File:Veliko_Tarnovo_Cathedral_4.jpg'},
+  yogurt:{src:'assets/images/1.jpeg',alt:'트로얀 도자기에 담긴 키셀로 믈랴코'},
+  lab:{src:WC+'20101210_014809_LactobacillusBulgaricus.jpg?width=900',alt:'현미경으로 본 락토바실러스 불가리쿠스',credit:'Bob Blaylock, CC BY-SA 3.0, Wikimedia Commons',link:'https://commons.wikimedia.org/wiki/File:20101210_014809_LactobacillusBulgaricus.jpg'},
+  eat:{src:'assets/images/2.jpg',alt:'오이와 딜을 넣은 차가운 요거트 수프 타라토르'},
+  history:{src:'assets/images/3.jpg',alt:'전통 복장을 입고 유제품을 다루는 불가리아 사람',pos:'50% 15%'}
+};
+const MARKET=[["2022",100],["2024",112],["2026",125],["2028",139],["2030",154]];
+const TYPES=[["플레인 떠먹는",34],["그릭 스타일",26],["마시는 요거트",22],["과일·시리얼 혼합",18]];
+
+const CHEERS=[
+  {bg:"Браво!",ko:"브라보! 완벽하게 완성했어요."},
+  {bg:"Страхотно!",ko:"스트라호트노! 정말 멋져요."},
+  {bg:"Чудесно!",ko:"추데스노! 훌륭한 솜씨예요."},
+  {bg:"Много добре!",ko:"므노고 도브레! 아주 잘했어요."},
+  {bg:"Супер!",ko:"수페르! 장인의 손길이에요."}
+];
+
+document.querySelectorAll('[data-img]').forEach(f=>{
+  const d=IMAGES[f.dataset.img]||{};
+  const fail=()=>{const s=f.closest('.slide');f.remove();if(s)s.classList.add('noimg')};
+  if(!d.src)return fail();
+  const im=new Image();im.alt=d.alt||'';im.referrerPolicy='no-referrer';if(d.pos)im.style.objectPosition=d.pos;
+  im.onerror=fail;im.src=d.src;f.appendChild(im);
+  if(d.credit){const c=document.createElement('div');c.className='cap';c.innerHTML=d.link?`<a href="${d.link}" target="_blank" rel="noopener">${d.credit}</a>`:d.credit;f.appendChild(c)}
+});
+
+(function(){
+  const tr=document.getElementById('track'),n=tr.children.length,dots=document.getElementById('dots');
+  for(let i=0;i<n;i++)dots.appendChild(document.createElement('i'));
+  const go=d=>tr.scrollBy({left:d*tr.clientWidth,behavior:'smooth'});
+  const upd=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);[...dots.children].forEach((x,k)=>x.className=k===i?'on':'')};
+  tr.addEventListener('scroll',upd);upd();
+  document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+})();
+
+(function(){
+  const a=document.getElementById('audio'),b=document.getElementById('bgm'),t=document.getElementById('bgmText');
+  let userOff=false;a.volume=.4;
+  const ui=on=>{b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기');
+    t.textContent=on?'BGM 켜짐':'BGM 꺼짐';document.getElementById('mute').style.display=on?'none':'';document.getElementById('waves').style.display=on?'':'none'};
+  const evs=['click','touchend','keydown'];
+  const auto=e=>{if(b.contains(e.target)||userOff||!a.paused)return;a.play().catch(()=>{})};
+  evs.forEach(ev=>addEventListener(ev,auto,{passive:true}));
+  a.addEventListener('playing',()=>{ui(true);evs.forEach(ev=>removeEventListener(ev,auto))});
+  a.addEventListener('pause',()=>ui(false));
+  a.addEventListener('error',()=>{t.textContent='BGM 파일 없음';b.title='assets/Measured_Folk_Pulse.mp3 파일 위치를 확인하세요'});
+  b.addEventListener('click',()=>{if(a.paused){userOff=false;a.play().catch(()=>{t.textContent='재생 실패'})}else{userOff=true;a.pause()}});
+  ui(false);
+})();
+
+(function(){
+  const s=document.getElementById('c1'),max=170,w=400,h=240,pad=34,bw=44;
+  let o=`<line x1="${pad}" y1="${h-pad}" x2="${w-10}" y2="${h-pad}" stroke="#4B3626" stroke-width="2"/>`;
+  MARKET.forEach(([y,v],i)=>{const x=pad+14+i*((w-pad-24)/MARKET.length),bh=(v/max)*(h-pad-30),yy=h-pad-bh;
+    o+=`<rect x="${x}" y="${yy}" width="${bw}" height="${bh}" fill="${i===MARKET.length-1?'#A62B25':'#3F6A4B'}"/><text x="${x+bw/2}" y="${yy-6}" text-anchor="middle" font-size="13" fill="#4B3626" font-weight="600">${v}</text><text x="${x+bw/2}" y="${h-12}" text-anchor="middle" font-size="12" fill="#6B5A48">${y}</text>`});
+  s.innerHTML=o;
+  document.getElementById('c2').innerHTML=TYPES.map(([n,v])=>`<div class="hb"><span>${n}</span><div><i style="width:${v/40*100}%"></i></div><b>${v}</b></div>`).join('');
+})();
+
+(function(){
+  const $=id=>document.getElementById(id),stage=$('stage'),slots=$('slots'),cheer=$('cheer'),TOTAL=60;
+  let cheerTimer=0;
+  for(let i=0;i<12;i++)slots.appendChild(document.createElement('span'));
+  let score=0,step=0,running=false,busy=false,raf=0,timer=0,pourTimer=0,lvl=0,lastPos=50;
+  const pos=()=>50+50*Math.sin(performance.now()/520);
+  const stopAll=()=>{cancelAnimationFrame(raf);clearInterval(pourTimer);pourTimer=0};
+  const later=(fn,ms)=>setTimeout(()=>{if(running)fn()},ms);
+  const potBox=(fill,extra='',id='pb')=>`<div class="pourbox" id="${id}">${extra}<div class="pot-3d" id="pot3d"><i style="height:${fill}%"></i></div><div class="crack-overlay" id="crack"><svg viewBox="0 0 120 100" fill="none"><path d="M58 8L46 34L66 52L38 78L52 94M66 52L88 68L78 90M46 34L22 46" stroke="#2E261F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 8L46 34L66 52L38 78L52 94" stroke="#FFFDF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`;
+
+  function showCheer(){
+    const item=CHEERS[Math.floor(Math.random()*CHEERS.length)];
+    $('cheerBg').textContent=item.bg;
+    $('cheerKo').textContent=item.ko;
+    cheer.classList.add('show');
+    clearTimeout(cheerTimer);
+    cheerTimer=setTimeout(()=>cheer.classList.remove('show'),1500);
+  }
+
+  function render(){
+    stopAll();busy=false;
+    if(step===0){
+      lvl=0;
+      stage.innerHTML=`<p class="ask">① 우유단지에서 우유를 부어요<br><small>버튼을 꾹 누르면 단지가 기울며 우유가 쏟아져요. 점선까지 채우세요.</small></p>
+      <div class="pourbox"><div class="jug-3d" id="jug"></div><div class="stream-3d" id="st"></div><div class="pot-3d"><i id="lv"></i><u></u></div></div>
+      <button class="act" id="hold" type="button">꾹 눌러 기울여 붓기</button>`;
+      const b=$('hold');
+      const on=e=>{e.preventDefault();if(step!==0||pourTimer)return;b.classList.add('hold');$('jug').classList.add('pour');$('st').classList.add('on');
+        pourTimer=setInterval(()=>{lvl=Math.min(100,lvl+2.2);$('lv').style.height=lvl+'%';if(lvl>=100)off()},40)};
+      const off=()=>{clearInterval(pourTimer);pourTimer=0;if(step!==0)return;b.classList.remove('hold');$('jug').classList.remove('pour');$('st').classList.remove('on');
+        if(lvl>=86){step=1;later(render,260)}};
+      b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,off));
+      b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')on(e)});b.addEventListener('keyup',off);
+    }else if(step===1){
+      stage.innerHTML=`<p class="ask">② 42~46°C에서 멈춰요<br><small>바늘이 초록 칸에 있을 때 멈추세요! 벗어나면 우유단지가 깨져 처음부터 다시 만들어요.</small></p>
+      <div class="meter-3d"><div class="zone-3d"></div><div class="needle-3d" id="nd"></div></div><p class="temp" id="tp">—</p>
+      ${potBox(86,'','pbTemp')}
+      <button class="act" id="a1" type="button">지금 온도 고정!</button>`;
+      (function f(){const nd=$('nd');if(!nd||step!==1)return;lastPos=pos();nd.style.left=`calc(${lastPos}% - 4px)`;$('tp').textContent=(33+lastPos*.2).toFixed(1)+'°C';raf=requestAnimationFrame(f)})();
+      $('a1').addEventListener('pointerdown',e=>{e.preventDefault();if(step!==1||busy)return;
+        stopAll();busy=true;
+        const ok=p=>p>=45&&p<=67;
+        if(ok(lastPos)||ok(pos())){
+          step=2;later(render,220);
+        }else{
+          $('tp').textContent='온도 실패! 우유단지가 깨졌어요. 처음부터 다시 만들어요!';
+          $('pot3d').classList.add('cracked');
+          $('crack').classList.add('show');
+          later(()=>{step=0;render()},1050);
+        }});
+    }else if(step===2){
+      const grains=Array.from({length:16},(_,i)=>`<b class="grain-3d" style="left:${126+(Math.random()*46-23)}px;animation-delay:${i*45}ms"></b>`).join('');
+      stage.innerHTML=`<p class="ask">③ 유산균을 솔솔 뿌려요</p>${potBox(86,`<div class="spoon-3d"></div>${grains}`)}<button class="act" id="a2" type="button">유산균 뿌리기</button>`;
+      $('a2').onclick=()=>{if(busy)return;busy=true;$('pb').classList.add('go');later(()=>{step=3;render()},1000)};
+    }else if(step===3){
+      stage.innerHTML=`<p class="ask">④ 뚜껑을 닫거나 랩을 씌워요</p>${potBox(86,'<div class="lid-3d" id="lid"></div><div class="film-3d" id="film"></div>')}
+      <div class="btns"><button class="act" id="a3a" type="button">뚜껑 닫기</button><button class="act alt" id="a3b" type="button">랩 씌우기</button></div>`;
+      const pick=id=>()=>{if(busy)return;busy=true;$(id).classList.add('on');later(()=>{step=4;render()},750)};
+      $('a3a').onclick=pick('lid');$('a3b').onclick=pick('film');
+    }else{
+      stage.innerHTML=`<p class="ask">⑤ 숙성 선반으로 옮겨요</p>${potBox(86,'<div class="lid-3d on" style="animation:none;opacity:1"></div>')}<button class="act" id="a4" type="button">선반에 올리기</button>`;
+      $('a4').onclick=()=>{if(busy)return;busy=true;$('pb').classList.add('carry-3d');later(()=>{
+        score++;$('score').textContent=score;const n=score%12||12;if(n===1)[...slots.children].forEach(s=>s.className='');
+        slots.children[n-1].className='on';showCheer();step=0;render()},650)};
+    }
+  }
+  function start(){
+    score=0;step=0;running=true;$('score').textContent=0;$('time').textContent=TOTAL;$('tbar').style.transform='scaleX(1)';
+    [...slots.children].forEach(s=>s.className='');$('start').hidden=true;$('end').hidden=true;render();
+    const t0=performance.now();clearInterval(timer);
+    timer=setInterval(()=>{const el=(performance.now()-t0)/1000;$('time').textContent=Math.max(0,Math.ceil(TOTAL-el));
+      $('tbar').style.transform=`scaleX(${Math.max(0,1-el/TOTAL)})`;if(el>=TOTAL)finish()},100);
+  }
+  function finish(){
+    running=false;clearInterval(timer);stopAll();step=-1;$('final').textContent=score;
+    $('rank').textContent=score>=6?'터르노보 골목에서 소문난 장인이에요!':score>=4?'손님이 줄을 서기 시작했어요.':score>=1?'첫 영업치고 훌륭해요. 한 번 더 해볼까요?':'다음엔 천천히 해봐요. 우유 붓기부터 도전!';
+    $('end').hidden=false;
+  }
+  $('go').onclick=start;$('again').onclick=start;
+})();
+</script>
+</body>
+</html>
